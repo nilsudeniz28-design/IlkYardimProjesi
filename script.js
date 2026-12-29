@@ -15,12 +15,7 @@ menuItems.forEach(item => {
         const baslik = item.textContent.trim();
 
         if (baslik === "Ana Sayfa") {
-            content.innerHTML = `
-                <h1>Hoş Geldiniz!</h1>
-                <p>Hayat kurtarmak bilgiyle başlar.</p>
-            `;
-     
-
+        ilkYardimGoster();
 } else if (baslik === "Öğrenme Bölümü") {
     egitimleriGoster();
 
@@ -1135,7 +1130,7 @@ function ilkYardimGoster() {
 
     content.innerHTML = `
 
-        <h1>İlk Yardım Asistanı</h1>
+        <h1>Nasıl yardımcı olabiliriz?</h1>
 
         <p>Yaşadığınız durumu sesli veya yazılı olarak anlatın.</p>
 
@@ -1190,7 +1185,12 @@ function ilkYardimGoster() {
     `;
 
     document.getElementById("acilDurumMetni").value = "";
+const acilButonlar = content.querySelector(".acil-butonlar");
+const asistanKart = content.querySelector(".asistan-kart");
 
+if (acilButonlar && asistanKart) {
+    asistanKart.before(acilButonlar);
+}
     lucide.createIcons();
 }
 
@@ -1812,3 +1812,62 @@ function kayitliIlaciOku(index) {
 
     speechSynthesis.speak(ses);
 }
+// ERİŞİLEBİLİRLİK AYARLARI
+
+let yaziOlcegi = Number(
+    localStorage.getItem("yaziOlcegi") || 1
+);
+
+let yuksekKontrast =
+    localStorage.getItem("yuksekKontrast") === "true";
+
+function erisilebilirlikAc() {
+    const panel = document.getElementById(
+        "erisilebilirlikPanel"
+    );
+
+    panel.hidden = !panel.hidden;
+
+    document.getElementById("erisilebilirlikButon")
+        .setAttribute("aria-expanded", String(!panel.hidden));
+}
+
+function yaziBoyutuDegistir(yon) {
+    yaziOlcegi = Math.max(
+        0.9,
+        Math.min(1.5, yaziOlcegi + yon * 0.1)
+    );
+
+    erisilebilirlikUygula();
+}
+
+function kontrastDegistir() {
+    yuksekKontrast = !yuksekKontrast;
+    erisilebilirlikUygula();
+}
+
+function erisilebilirlikSifirla() {
+    yaziOlcegi = 1;
+    yuksekKontrast = false;
+
+    erisilebilirlikUygula();
+}
+
+function erisilebilirlikUygula() {
+    document.body.style.zoom = yaziOlcegi;
+
+    document.body.classList.toggle(
+        "yuksek-kontrast",
+        yuksekKontrast
+    );
+
+    localStorage.setItem("yaziOlcegi", yaziOlcegi);
+
+    localStorage.setItem(
+        "yuksekKontrast",
+        yuksekKontrast
+    );
+}
+
+erisilebilirlikUygula();
+ilkYardimGoster();

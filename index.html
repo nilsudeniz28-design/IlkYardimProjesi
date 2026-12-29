@@ -58,5 +58,40 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="script.js"></script>
+<button id="erisilebilirlikButon"
+        onclick="erisilebilirlikAc()"
+        aria-expanded="false"
+        aria-controls="erisilebilirlikPanel">
+    ♿ Erişilebilirlik
+</button>
+
+<div id="erisilebilirlikPanel" hidden>
+
+    <h3>Erişilebilirlik Ayarları</h3>
+
+    <p>Yazı Boyutu</p>
+
+    <button onclick="yaziBoyutuDegistir(-1)">
+        A− Küçült
+    </button>
+
+    <button onclick="yaziBoyutuDegistir(1)">
+        A+ Büyüt
+    </button>
+
+    <button onclick="kontrastDegistir()">
+        Yüksek Kontrast
+    </button>
+
+    <button onclick="erisilebilirlikSifirla()">
+        Ayarları Sıfırla
+    </button>
+
+    <button onclick="erisilebilirlikAc()">
+        Kapat
+    </button>
+
+</div>
+
 </body>
 </html>
