@@ -1013,3 +1013,15 @@ a[href="tel:112"] {
     font-size: 22px;
     padding: 15px;
 }
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
