@@ -1051,3 +1051,78 @@ a[href="tel:112"] {
         display: block;
     }
 }
+@media (max-width: 768px) {
+
+    #erisilebilirlikButon {
+        position: static;
+        display: block;
+        width: fit-content;
+        margin: 20px auto;
+    }
+
+}
+@media (max-width: 768px) {
+
+    .acil-butonlar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .acil-ara,
+    .aile-haber {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 60px;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+}
+@media (max-width: 768px) {
+
+    .asistan-kart {
+        padding: 20px 15px;
+        box-sizing: border-box;
+    }
+
+    .mikrofon-btn {
+        width: 90px;
+        height: 90px;
+        margin: 10px auto 20px;
+    }
+
+    .asistan-kart h2 {
+        font-size: 1.3rem;
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    #acilDurumMetni {
+        width: 100%;
+        min-height: 100px;
+        box-sizing: border-box;
+        font-size: 1rem;
+    }
+
+    .asistan-kart .primary-btn {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+}
+.ilac-gecmis {
+    background: #dcece0;
+    color: #24663d;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.ilac-gecmis:hover {
+    background: #c5e0cd;
+}

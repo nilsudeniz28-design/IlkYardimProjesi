@@ -398,15 +398,15 @@ const egitimler = [
 },
     { ad: "Yanmaya Bağlı Yaralanmalar", ikon: "flame" },
     { ad: "Bayılma", ikon: "activity" },
-    { ad: "Boğulma", ikon: "waves" },
+    { ad: "Solunum Yolu Tıkanıklığı", ikon: "wind" },
     { ad: "Kan Şekeri Düşmesi", ikon: "droplet" },
     { ad: "Epilepsi Krizi", ikon: "brain" },
     { ad: "Zehirlenme", ikon: "triangle-alert" },
     { ad: "Tansiyona Bağlı İlk Yardım", ikon: "heart-pulse" },
     { ad: "Gıda Alerjisi", ikon: "utensils" },
-    { ad: "Elektrik Çarpması", ikon: "zap" }
+    { ad: "Elektrik Çarpması", ikon: "zap" },
+{ ad: "Burun Kanamasına Bağlı İlk Yardım", ikon: "droplet" }
 ];
-
 // Eğitim videoları
 
 egitimler[1].video =
@@ -428,7 +428,34 @@ egitimler[5].kaynak = "Türk Kızılay";
 egitimler[6].video =
     "https://www.youtube.com/embed/qCg8nJUCnUA";
 egitimler[6].kaynak = "Türk Kızılay";
+egitimler[8].video =
+    "https://www.youtube.com/embed/sCihtqgl3b4";
 
+egitimler[8].kaynak =
+    "Türkiye Ulusal Alerji ve Klinik İmmünoloji Derneği";
+    egitimler[4].video =
+    "https://www.youtube.com/embed/D3fUQdFBpTg";
+egitimler[4].kaynak = "Türk Kızılay";
+egitimler[7].video =
+    "https://www.youtube.com/embed/02JyXvb6FSw";
+
+egitimler[7].kaynak = "Dr. Nevres Koylan";
+
+egitimler[7].video2 =
+    "https://www.youtube.com/embed/yw7rnqfXNlo";
+
+egitimler[7].kaynak2 = "Prof. Dr. Serdar Akgün";
+egitimler[7].video =
+    "https://www.youtube.com/embed/02JyXvb6FSw";
+    egitimler[9].video =
+    "https://www.youtube.com/embed/kM7ofYXjWg8";
+
+egitimler[9].kaynak =
+    "Çalışma ve Sosyal Güvenlik Bakanlığı";
+    egitimler[10].video =
+    "https://www.youtube.com/embed/6MY-SjjnJRc";
+
+egitimler[10].kaynak = "Türk Kızılay";
 function egitimleriGoster() {
 
     content.innerHTML = `
@@ -441,13 +468,13 @@ function egitimleriGoster() {
 
     <div class="istatistik-kart">
         <i data-lucide="trophy"></i>
-        <h2>${toplamPuanHesapla()} / 1000</h2>
+      <h2>${toplamPuanHesapla()} / ${egitimler.length * 100}</h2>
         <p>Toplam Puan</p>
     </div>
 
     <div class="istatistik-kart">
         <i data-lucide="graduation-cap"></i>
-        <h2>${tamamlananEgitimSayisi()} / 10</h2>
+    <h2>${tamamlananEgitimSayisi()} / ${egitimler.length}</h2>
         <p>Tamamlanan Eğitim</p>
     </div>
 
@@ -508,6 +535,7 @@ function egitimAc(index) {
             <h2>Eğitim Videosu</h2>
             
 ${egitimler[index].video ? `
+    ${index === 7 ? "<h3>Tansiyon Yükselmesi</h3>" : ""}
     <iframe
         class="education-video"
         src="${egitimler[index].video}"
@@ -524,7 +552,19 @@ ${egitimler[index].video ? `
 ` : `
     <p>Video daha sonra eklenecek.</p>
 `}
+${egitimler[index].video2 ? `
+    <h3>Tansiyon Düşmesi</h3>
 
+    <iframe
+        class="education-video"
+        src="${egitimler[index].video2}"
+        title="Tansiyon düşmesi eğitim videosu"
+        allowfullscreen>
+    </iframe>
+
+    <p>Kaynak: ${egitimler[index].kaynak2}</p>
+
+` : ""}
         </div>
 
         <div class="profile-card">
@@ -679,7 +719,16 @@ const egitimAdimlari = {
     ]
 
 };
-
+egitimAdimlari[10] = [
+    "Kişiyi sakinleştirin ve oturmasını sağlayın.",
+    "Başını hafifçe öne eğmesini sağlayın.",
+    "Burnun yumuşak kısmını 10-15 dakika kesintisiz sıkın.",
+    "Ağızdan nefes almasını sağlayın.",
+    "Başını geriye yatırmayın.",
+    "Kanama durduktan sonra burnunu sümkürmemesini sağlayın.",
+    "Kanama durmazsa sağlık kuruluşuna başvurun.",
+    "Şiddetli kanama veya nefes alma güçlüğü varsa 112'yi arayın."
+];
 // Eğitim ilerleme sistemi
 
 let egitimSonuclari = JSON.parse(
@@ -717,7 +766,33 @@ function puanKaydet(index, puan) {
 // Eğitim testleri
 
 const egitimTestleri = {
-
+10: [
+    {
+        soru: "Burun kanamasında baş hangi yöne eğilmelidir?",
+        secenekler: ["Geriye", "Öne", "Yana"],
+        dogru: 1
+    },
+    {
+        soru: "Burnun hangi kısmı sıkılmalıdır?",
+        secenekler: ["Yumuşak kısmı", "Kemikli kısmı", "Burun kökü"],
+        dogru: 0
+    },
+    {
+        soru: "Burun kaç dakika kesintisiz sıkılmalıdır?",
+        secenekler: ["1 dakika", "3 dakika", "10-15 dakika"],
+        dogru: 2
+    },
+    {
+        soru: "Kanama durduktan sonra ne yapılmamalıdır?",
+        secenekler: ["Dinlenmek", "Burnu sümkürmek", "Sakin kalmak"],
+        dogru: 1
+    },
+    {
+        soru: "Şiddetli kanama veya nefes alma güçlüğünde hangi numara aranmalıdır?",
+        secenekler: ["112", "110", "118"],
+        dogru: 0
+    }
+],
     0: [
         {
             soru: "İlk yardımda öncelikle ne yapılmalıdır?",
@@ -1250,7 +1325,7 @@ function durumuGoster() {
     const sonuc = document.getElementById("acilSonuc");
 
     const kelimeler = [
-        ["kesildi", "kanama", "kanıyor", "kesik"],
+       ["kesildi", "yara kanaması", "yaram kanıyor", "kesik"],
         ["yanık", "yandı", "haşlandı"],
         ["bayıldı", "bayılma"],
         ["boğul", "boğazına"],
@@ -1259,7 +1334,9 @@ function durumuGoster() {
         ["zehir"],
         ["tansiyon"],
         ["alerji", "alerjik"],
-        ["elektrik", "akım"]
+        ["elektrik", "akım"],
+["burnum kanıyor", "burun kanaması", "burnu kanıyor",
+ "burnundan kan geliyor", "burnumdan kan geliyor"]
     ];
 
     if (!metin) {
@@ -1521,7 +1598,38 @@ function tedaviGoster() {
                 <div class="education-card">
                     <i data-lucide="${ikon}"></i>
                     <h3>${ad}</h3>
-                    <p>Hazırlanıyor</p>
+                    ${ad === "İlaçlarım" ? `
+    <p>Kayıtlı ilaçlarını görüntüle.</p>
+
+    <button class="primary-btn"
+        onclick="ilaclarimaGit()">
+        İlaçlarımı Gör
+    </button>
+` : ad === "İlaç Geçmişim" ? `
+    <p>Geçmiş ilaç kayıtlarını görüntüle.</p>
+
+    <button class="primary-btn"
+        onclick="ilacGecmisiniGoster()">
+        Geçmişimi Gör
+    </button>
+
+` : ad === "Tarih Takibi" ? `
+    <p>İlaçlarının kayıtlı tarihlerini takip et.</p>
+
+    <button class="primary-btn"
+        onclick="tarihTakibiGoster()">
+        Tarihleri Gör
+    </button>
+
+` : ad === "Sesli Bilgilendirme" ? `
+    <p>İlaç kullanım talimatlarını sesli dinle.</p>
+
+    <button class="primary-btn"
+        onclick="sesliBilgilendirmeGoster()">
+        Sesli Dinle
+    </button>
+
+` : ""}
                 </div>
 
             `).join("")}
@@ -1703,7 +1811,23 @@ function ilacKaydet(event) {
 
     alert("İlaç başarıyla kaydedildi!");
 }
+function ilaclarimaGit() {
 
+    const arama = document.getElementById("ilacArama");
+
+    if (arama) {
+        arama.value = "";
+        ilaclariListele();
+
+        arama.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        arama.focus({ preventScroll: true });
+    }
+
+}
 function ilaclariListele() {
 
     const liste = document.getElementById("ilacListesi");
@@ -1772,12 +1896,228 @@ sil.className = "ilac-sil";
 sil.textContent = "İlacı Sil";
 sil.onclick = () => ilacSil(index);
 
-kart.append(dinle, sil);
+const gecmiseAktar = document.createElement("button");
+
+gecmiseAktar.className = "ilac-gecmis";
+gecmiseAktar.textContent = "Geçmişe Aktar";
+gecmiseAktar.onclick = () => ilacGecmiseAktar(index);
+
+kart.append(dinle, gecmiseAktar, sil);
 
         liste.appendChild(kart);
     });
 }
+function sesliBilgilendirmeGoster() {
 
+    sesiDurdur();
+
+    content.innerHTML = `
+        <button class="primary-btn"
+            onclick="sesiDurdur(); tedaviGoster()">
+            ← Geri Dön
+        </button>
+
+        <h1>Sesli Bilgilendirme</h1>
+
+        <p>Dinlemek istediğiniz ilacı seçin.</p>
+
+        <p>Yalnızca kayıtlı kullanım talimatları okunur.</p>
+
+        <button class="primary-btn"
+            onclick="sesiDurdur()">
+            ■ Seslendirmeyi Durdur
+        </button>
+
+        <div id="sesliIlacListesi"></div>
+    `;
+
+    const liste = document.getElementById("sesliIlacListesi");
+
+    if (ilaclar.length === 0) {
+        liste.textContent = "Henüz kayıtlı ilaç bulunmuyor.";
+    }
+
+    ilaclar.forEach((ilac, index) => {
+
+        const kart = document.createElement("div");
+        kart.className = "ilac-kayit";
+
+        const baslik = document.createElement("h3");
+        baslik.textContent = ilac.ad;
+
+        const dinle = document.createElement("button");
+
+        dinle.className = "ilac-foto-btn";
+        dinle.textContent = "🔊 Kullanım Talimatını Dinle";
+
+        dinle.onclick = () => kayitliIlaciOku(index);
+
+        kart.append(baslik, dinle);
+        liste.appendChild(kart);
+
+    });
+
+    window.scrollTo(0, 0);
+}
+function tarihTakibiGoster() {
+
+    sesiDurdur();
+
+    content.innerHTML = `
+        <button class="primary-btn"
+            onclick="tedaviGoster()">
+            ← Geri Dön
+        </button>
+
+        <h1>Tarih Takibi</h1>
+        <p>İlaçlarınızın kayıtlı tarihlerini takip edin.</p>
+
+        <div id="tarihListesi"></div>
+    `;
+
+    const liste = document.getElementById("tarihListesi");
+
+    if (ilaclar.length === 0) {
+        liste.textContent = "Henüz kayıtlı ilaç bulunmuyor.";
+    }
+
+    ilaclar.forEach(ilac => {
+
+        const kart = document.createElement("div");
+        kart.className = "ilac-kayit";
+
+        const baslik = document.createElement("h3");
+        baslik.textContent = ilac.ad;
+
+        const bilgi = document.createElement("p");
+
+        bilgi.textContent =
+            "Açılma tarihi: " + (ilac.acilma || "Belirtilmedi") +
+            "\nSon kullanma tarihi: " + (ilac.skt || "Belirtilmedi");
+
+        bilgi.style.whiteSpace = "pre-line";
+        const uyari = document.createElement("p");
+uyari.style.fontWeight = "bold";
+
+if (ilac.skt) {
+
+    const bugun = new Date();
+    bugun.setHours(0, 0, 0, 0);
+
+    const sonTarih = new Date(ilac.skt + "T00:00:00");
+
+    const kalanGun = Math.round(
+        (sonTarih - bugun) / 86400000
+    );
+
+    if (Number.isNaN(kalanGun)) {
+        uyari.textContent = "Tarih kontrol edilmeli.";
+    } else if (kalanGun < 0) {
+        uyari.textContent = "Son kullanma tarihi geçmiş!";
+        uyari.style.color = "#c62828";
+    } else if (kalanGun <= 30) {
+        uyari.textContent = "Kalan süre: " + kalanGun + " gün";
+        uyari.style.color = "#b45309";
+    } else {
+        uyari.textContent = "Kalan süre: " + kalanGun + " gün";
+        uyari.style.color = "#1976b5";
+    }
+
+} else {
+    uyari.textContent = "Son kullanma tarihi belirtilmemiş.";
+}
+
+        kart.append(baslik, bilgi);
+        liste.appendChild(kart);
+
+    });
+
+    window.scrollTo(0, 0);
+}
+function ilacGecmisiniGoster() {
+
+    sesiDurdur();
+
+    const gecmis = JSON.parse(
+        localStorage.getItem("ilacGecmisi") || "[]"
+    );
+
+    content.innerHTML = `
+        <button class="primary-btn"
+            onclick="tedaviGoster()">
+            ← Geri Dön
+        </button>
+
+        <h1>İlaç Geçmişim</h1>
+        <p>Geçmişe aktardığınız ilaç kayıtları.</p>
+
+        <div id="gecmisListesi"></div>
+    `;
+
+    const liste = document.getElementById("gecmisListesi");
+
+    if (gecmis.length === 0) {
+        liste.textContent = "Henüz ilaç geçmişiniz bulunmuyor.";
+    }
+
+    gecmis.forEach(ilac => {
+
+        const kart = document.createElement("div");
+        kart.className = "ilac-kayit";
+
+        const baslik = document.createElement("h3");
+        baslik.textContent = ilac.ad;
+
+        const bilgi = document.createElement("p");
+
+        bilgi.textContent =
+            "Kayıtlı kullanım talimatı: " + ilac.kullanim +
+            "\nAçılma tarihi: " + (ilac.acilma || "Belirtilmedi") +
+            "\nSon kullanma tarihi: " + ilac.skt +
+            "\nGeçmişe aktarılma tarihi: " + ilac.aktarilmaTarihi;
+
+        bilgi.style.whiteSpace = "pre-line";
+
+       kart.append(baslik, bilgi, uyari);
+        liste.appendChild(kart);
+
+    });
+
+    window.scrollTo(0, 0);
+}
+function ilacGecmiseAktar(index) {
+
+    if (!ilaclar[index]) return;
+
+    if (!confirm("Bu ilaç geçmişe aktarılsın mı?")) return;
+
+    sesiDurdur();
+
+    const gecmis = JSON.parse(
+        localStorage.getItem("ilacGecmisi") || "[]"
+    );
+
+    gecmis.push({
+        ...ilaclar[index],
+        aktarilmaTarihi: new Date().toLocaleDateString("tr-TR")
+    });
+
+    localStorage.setItem(
+        "ilacGecmisi",
+        JSON.stringify(gecmis)
+    );
+
+    ilaclar.splice(index, 1);
+
+    localStorage.setItem(
+        "ilaclar",
+        JSON.stringify(ilaclar)
+    );
+
+    ilaclariListele();
+
+    alert("İlaç geçmişe aktarıldı!");
+}
 function ilacSil(index) {
 
     if (!confirm("Bu ilaç kaydı silinsin mi?")) return;
@@ -1871,3 +2211,20 @@ function erisilebilirlikUygula() {
 
 erisilebilirlikUygula();
 ilkYardimGoster();
+const mobilMenuBtn = document.getElementById("mobilMenuBtn");
+const mobilMenu = document.getElementById("mobilMenu");
+
+mobilMenuBtn.addEventListener("click", () => {
+    const acik = mobilMenu.classList.toggle("acik");
+
+    mobilMenuBtn.textContent = acik ? "✕ Kapat" : "☰ Menü";
+    mobilMenuBtn.setAttribute("aria-expanded", String(acik));
+});
+
+mobilMenu.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+        mobilMenu.classList.remove("acik");
+        mobilMenuBtn.textContent = "☰ Menü";
+        mobilMenuBtn.setAttribute("aria-expanded", "false");
+    });
+});
