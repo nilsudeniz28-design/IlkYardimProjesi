@@ -1025,3 +1025,29 @@ a[href="tel:112"] {
     height: auto;
     border-radius: 12px;
 }
+#mobilMenuBtn {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    #mobilMenuBtn {
+        display: block;
+        background: #1675ad;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-size: 16px;
+        margin: 15px;
+        cursor: pointer;
+    }
+
+    #mobilMenu {
+        display: none;
+    }
+
+    #mobilMenu.acik {
+        display: block;
+    }
+}
